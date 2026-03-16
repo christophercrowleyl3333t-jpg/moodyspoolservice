@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moody's Pool Service - Travis County, TX</title>
+    <title>MD Pools and Spa Services - Travis County, TX</title>
     <style>
         * {
             margin: 0;
@@ -15,17 +15,76 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: #333;
+            background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Schedule Your First Visit - Top Box */
+        .top-schedule-box {
+            background: rgba(0, 50, 100, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 200;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.6);
+        }
+
+        .top-schedule-box h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .top-schedule-box .top-price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 0.2rem;
+        }
+
+        .top-schedule-box .top-price-details {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .top-schedule-box .top-cta {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 0.5rem 1.8rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .top-schedule-box .top-cta:hover {
+            background: #ff5520;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 12px rgba(255, 107, 53, 0.4);
         }
 
         header {
-            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            background: rgba(0, 66, 153, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: white;
             padding: 1rem 0;
             position: fixed;
             width: 100%;
-            top: 0;
+            top: 115px;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
         nav {
@@ -66,16 +125,19 @@
         }
 
         .hero {
-            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            background: linear-gradient(135deg, rgba(0,80,180,0.75) 0%, rgba(0,50,120,0.8) 100%);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             color: white;
             padding: 10rem 2rem 6rem;
             text-align: center;
-            margin-top: 60px;
+            margin-top: 175px;
         }
 
         .hero h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
 
         .hero p {
@@ -108,6 +170,9 @@
             padding: 4rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .section-title {
@@ -118,12 +183,14 @@
         }
 
         .pricing-box {
-            background: white;
-            border: 3px solid #0066cc;
-            border-radius: 10px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(0, 102, 204, 0.4);
+            border-radius: 15px;
             padding: 3rem;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
             margin: 2rem 0;
         }
 
@@ -148,16 +215,19 @@
         }
 
         .feature-card {
-            background: #f8f9fa;
+            background: rgba(248, 249, 250, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 2rem;
-            border-radius: 10px;
+            border-radius: 12px;
             border-left: 4px solid #0066cc;
-            transition: transform 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .feature-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
         }
 
         .feature-icon {
@@ -171,7 +241,9 @@
         }
 
         .why-choose {
-            background: #f0f4f8;
+            background: rgba(240, 244, 248, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .why-choose ul {
@@ -186,7 +258,7 @@
         }
 
         .why-choose li:before {
-            content: "✓";
+            content: "\2713";
             position: absolute;
             left: 0;
             color: #ff6b35;
@@ -195,7 +267,9 @@
         }
 
         .contact-section {
-            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            background: linear-gradient(135deg, rgba(0,80,180,0.8) 0%, rgba(0,50,120,0.85) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             color: white;
             text-align: center;
         }
@@ -213,10 +287,12 @@
         }
 
         .contact-item {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.15);
             padding: 2rem;
-            border-radius: 10px;
+            border-radius: 12px;
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
         }
 
         .contact-item h3 {
@@ -235,36 +311,20 @@
         }
 
         footer {
-            background: #003366;
+            background: rgba(0, 51, 102, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             color: white;
             text-align: center;
             padding: 2rem;
         }
 
-        .testimonials {
-            background: white;
-        }
-
-        .testimonial {
-            background: #f8f9fa;
-            padding: 2rem;
-            margin: 1rem 0;
-            border-radius: 10px;
-            border-left: 4px solid #ff6b35;
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            margin-top: 1rem;
-            font-weight: bold;
-            color: #004499;
-            font-style: normal;
-        }
-
         .guarantee {
-            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
-            border: 2px solid #ff6b35;
-            border-radius: 10px;
+            background: rgba(255, 245, 230, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 107, 53, 0.5);
+            border-radius: 12px;
             padding: 2rem;
             text-align: center;
             margin: 3rem 0;
@@ -277,6 +337,31 @@
         }
 
         @media (max-width: 768px) {
+            .top-schedule-box {
+                padding: 1rem 0.5rem;
+            }
+
+            .top-schedule-box h2 {
+                font-size: 0.9rem;
+            }
+
+            .top-schedule-box .top-price {
+                font-size: 1.3rem;
+            }
+
+            .top-schedule-box .top-cta {
+                font-size: 0.85rem;
+                padding: 0.4rem 1.2rem;
+            }
+
+            header {
+                top: 100px;
+            }
+
+            .hero {
+                margin-top: 160px;
+            }
+
             nav ul {
                 flex-direction: column;
                 gap: 1rem;
@@ -302,12 +387,20 @@
     </style>
 </head>
 <body>
+    <!-- Schedule Your First Visit - Top Box -->
+    <div class="top-schedule-box">
+        <h2>Monthly Pool Service</h2>
+        <div class="top-price">$300/month &mdash; No Hidden Fees</div>
+        <div class="top-price-details">All chemicals included &bull; No surprise charges</div>
+        <a href="#contact" class="top-cta">Schedule Your First Visit</a>
+    </div>
+
     <!-- Navigation -->
     <header>
         <nav>
             <div class="logo">
                 <span>🏊</span>
-                <div>Moody's Pool Service</div>
+                <div>MD Pools and Spa Services</div>
             </div>
             <ul>
                 <li><a href="#services">Services</a></li>
@@ -321,8 +414,8 @@
     <!-- Hero Section -->
     <section class="hero">
         <h1>Crystal Clear Pools, Every Time</h1>
-        <p>Professional Pool Maintenance in Travis County, Texas</p>
-        <p style="font-size: 1.1rem; margin: 1rem 0;">No Hidden Fees • No Chemical Charges • One-Man Operation = Better Service</p>
+        <p>Professional Pool Maintenance & Remodeling in Travis County, Texas</p>
+        <p style="font-size: 1.1rem; margin: 1rem 0;">No Hidden Fees &bull; No Chemical Charges &bull; One-Man Operation = Better Service</p>
         <a href="#contact" class="cta-button">Get Started Today</a>
     </section>
 
@@ -360,6 +453,11 @@
                 <h3>Opening & Closing</h3>
                 <p>Seasonal opening and closing services to prepare your pool for the year ahead or winter storage.</p>
             </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏗️</div>
+                <h3>Pool Remodeling</h3>
+                <p>Complete pool and spa remodeling services including resurfacing, tile work, coping, decking, and full renovations to transform your outdoor space.</p>
+            </div>
         </div>
     </section>
 
@@ -371,8 +469,8 @@
             <div class="price-amount">$300</div>
             <div class="price-period">per month</div>
             <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">
-                <strong>✓ NO HIDDEN FEES</strong><br>
-                <strong>✓ NO CHEMICAL CHARGES</strong><br>
+                <strong>&#10003; NO HIDDEN FEES</strong><br>
+                <strong>&#10003; NO CHEMICAL CHARGES</strong><br>
                 All chemicals included in your service
             </p>
             <a href="#contact" class="cta-button">Schedule Your First Visit</a>
@@ -380,13 +478,13 @@
 
         <div class="guarantee">
             <h3>Our Promise</h3>
-            <p>We believe in complete transparency. The price you see is the price you pay. No surprise charges, no hidden fees, and all necessary chemicals are included in your monthly service. When you choose Moody's, you know exactly what to expect.</p>
+            <p>We believe in complete transparency. The price you see is the price you pay. No surprise charges, no hidden fees, and all necessary chemicals are included in your monthly service. When you choose MD Pools, you know exactly what to expect.</p>
         </div>
     </section>
 
     <!-- Why Choose Us -->
     <section id="why-us" class="why-choose">
-        <h2 class="section-title">Why Choose Moody's Pool Service?</h2>
+        <h2 class="section-title">Why Choose MD Pools and Spa Services?</h2>
         <div style="max-width: 600px; margin: 0 auto;">
             <ul>
                 <li>One-man operation means personalized attention to YOUR pool</li>
@@ -394,6 +492,7 @@
                 <li>Local to Travis County - we know your water conditions</li>
                 <li>Transparent pricing with absolutely no hidden fees</li>
                 <li>All chemicals included - no surprise charges</li>
+                <li>Pool remodeling and renovation services available</li>
                 <li>Reliable, consistent service every single week</li>
                 <li>Quick response to any pool problems or emergencies</li>
                 <li>Flexible scheduling to fit your needs</li>
@@ -403,38 +502,16 @@
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <h2 class="section-title">What Our Customers Say</h2>
-        <div class="testimonial">
-            <p>"Moody is the most reliable and honest pool guy I've ever worked with. Crystal clear water every week and no surprises on the bill. Highly recommended!"</p>
-            <div class="testimonial-author">— Sarah M., Austin, TX</div>
-        </div>
-        <div class="testimonial">
-            <p>"I appreciate the transparency and personalized service. Moody treats my pool like it's his own. Worth every penny!"</p>
-            <div class="testimonial-author">— James K., Travis County</div>
-        </div>
-        <div class="testimonial">
-            <p>"Finally found someone who doesn't nickel and dime you. Great service at a fair price. Can't ask for better!"</p>
-            <div class="testimonial-author">— Maria L., Lake Travis</div>
-        </div>
-    </section>
-
     <!-- Contact Section -->
     <section id="contact" class="contact-section">
         <h2>Ready to Get Started?</h2>
-        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Contact Moody today for your free consultation</p>
-        
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Contact MD Pools today for your free consultation</p>
+
         <div class="contact-info">
             <div class="contact-item">
                 <h3>📞 Phone</h3>
                 <p>Call or text anytime</p>
                 <a href="tel:+17372932622">(737) 293-2622</a>
-            </div>
-            <div class="contact-item">
-                <h3>✉️ Email</h3>
-                <p>Get a response within 24 hours</p>
-                <a href="mailto:moody@moodypoolservice.com">moody@moodypoolservice.com</a>
             </div>
             <div class="contact-item">
                 <h3>📍 Service Area</h3>
@@ -448,7 +525,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Moody's Pool Service. All rights reserved. | Travis County's Most Trusted Pool Maintenance</p>
+        <p>&copy; 2026 MD Pools and Spa Services. All rights reserved. | Travis County's Most Trusted Pool Maintenance</p>
     </footer>
 
     <script>
